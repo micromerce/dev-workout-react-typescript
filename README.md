@@ -1,15 +1,63 @@
-# Developer Workout React & TypeScript
+# React + TypeScript Developer Challenge
 
-Schau dir das Projekt an und beantworte diese Fragen:
+This repository is a **fork of the Micromerce developer challenge**. I used the provided starting point and implemented improvements on my own branch to demonstrate practical React and TypeScript development.
 
-1. Wie startet man das Projekt lokal?
-2. Was fehlt dem Projekt, damit es in einer Produktionsumgebung eingesetzt werden kann?
-3. Was sollte man ergänzen, wenn man mit mehreren Entwicklern daran arbeiten möchte?
-4. Welche Verbesserungen würdest du am Code vornehmen?
-5. Warum wird der Warenkorb beim Hinzufügen von Produkten nicht aktualisiert? Wie würdest du das Problem beheben?
-6. Kannst du die Produktliste aus einem Backend laden? Du kannst das Projekt dev-workout-backend-kotlin dafür verwenden.
-7. Erstelle eine verbesserte Version des Projekts mit den von dir vorgeschlagenen Änderungen. Ähnliche Probleme /
-   Fehler brauchst du nur einmal zu beheben
-8. Optionale Zusatzaufgabe: Füge eine einfache Produktdetailseite hinzu, die angezeigt wird, wenn auf ein Produkt in der
-   Produktliste geklickt wird. Nimm dazu ein zusätzliches Feld "description" in den Produktdaten auf und zeige diese
-   Beschreibung auf der Detailseite an.
+> **My work is on the `saad/improvements` branch**, which is also configured as the default branch of this fork.
+
+## What I implemented
+
+- Improved project structure with pages, components, context, and shared types
+- Routing for product list and product detail pages
+- Global cart state using React Context
+- Immutable cart updates and quantity handling
+- Cart dropdown with totals, quantity controls, and clear action
+- Product data loaded from the backend instead of local sample data
+- Loading and error states
+- Environment-based API configuration
+- Cleaner imports with path aliases
+- Page-level titles and metadata
+
+## Tech stack
+
+- React
+- TypeScript
+- Vite
+- React Router
+- Context API
+- REST API integration
+
+## Live demo
+
+- Frontend: https://micromerce.vercel.app/
+- Backend: https://dev-workout-backend-kotlin.onrender.com/products
+
+## Run locally
+
+```bash
+npm install
+```
+
+Create a `.env` file:
+
+```env
+VITE_API_BASE_URL=http://localhost:8080
+```
+
+Then start the development server:
+
+```bash
+npm run dev
+```
+
+## Key engineering decision
+
+The original cart implementation mutated a cart object directly, which did not reliably trigger React re-renders. I moved cart state into React state/context and used immutable updates so the UI remains synchronized with application state.
+
+## Related backend
+
+[Kotlin + Spring Boot challenge](https://github.com/saadouardi/dev-workout-backend-kotlin)
+
+## Author
+
+**Saad Ouardi**  
+[Portfolio](https://saadouardi.vercel.app) · [LinkedIn](https://www.linkedin.com/in/saad-ouardi)
